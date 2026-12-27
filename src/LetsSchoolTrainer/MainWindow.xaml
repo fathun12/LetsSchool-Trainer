@@ -1,217 +1,144 @@
-﻿<ui:FluentWindow x:Class="LetsSchoolTrainer.MainWindow"
+﻿<Window x:Class="LetsSchoolTrainer.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-        Title="Let's School Trainer"
-        Width="520" Height="700"
-        MinWidth="480" MinHeight="560"
-        Background="{StaticResource BgBrush}"
-        ExtendsContentIntoTitleBar="True"
-        WindowBackdropType="None"
-        WindowCornerPreference="Round"
-        WindowStartupLocation="CenterScreen">
+        Title="Let's School Trainer" Width="420" Height="682" Icon="Assets/LetsSchoolTrainer.ico"
+        WindowStyle="None" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI" FontSize="14" Background="{DynamicResource Bg}" Foreground="{DynamicResource Text}">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="44" ResizeBorderThickness="0" GlassFrameThickness="0,0,0,1" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="132" />
             <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="52" />
         </Grid.RowDefinitions>
 
-        <ui:TitleBar Grid.Row="0" Title="Let's School Trainer">
-            <ui:TitleBar.Icon>
-                <ui:ImageIcon Source="pack://application:,,,/Assets/LetsSchoolTrainer.ico" />
-            </ui:TitleBar.Icon>
-        </ui:TitleBar>
-
-        <ScrollViewer Grid.Row="2"
-                      VerticalScrollBarVisibility="Auto"
-                      HorizontalScrollBarVisibility="Disabled">
-            <StackPanel Margin="28,0,28,16">
-
-                <!-- FUNDS AND POINTS -->
-                <TextBlock Text="FUNDS AND POINTS" Style="{StaticResource SectionLabel}" />
-                <ItemsControl ItemsSource="{Binding GlobalRows}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Border Style="{StaticResource Row}">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel Margin="0,0,12,0">
-                                        <TextBlock Text="{Binding Title}" Style="{StaticResource RowTitle}" />
-                                        <TextBlock Text="{Binding Description}" Style="{StaticResource MutedText}" Margin="0,2,0,0" />
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                        <ui:TextBox Width="110" FontFamily="{StaticResource MonoFont}" FontSize="12" TextAlignment="Right"
-                                                    Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged}" />
-                                        <ui:Button Margin="8,0,0,0" Content="Set" Appearance="Primary" Command="{Binding ApplyCommand}" />
-                                    </StackPanel>
-                                </Grid>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-
-                <!-- BUILDING -->
-                <TextBlock Text="BUILDING" Style="{StaticResource SectionLabel}" Margin="0,26,0,8" />
-                <Border Style="{StaticResource Row}">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Margin="0,0,12,0">
-                            <TextBlock Text="Unlock All Furniture" Style="{StaticResource RowTitle}" />
-                            <TextBlock Text="Unlock every furniture blueprint, no requirements." Style="{StaticResource MutedText}" Margin="0,2,0,0" />
-                        </StackPanel>
-                        <ui:Button Grid.Column="1" VerticalAlignment="Center" Content="Unlock" Appearance="Primary" Command="{Binding UnlockFurnitureCommand}" />
-                    </Grid>
-                </Border>
-                <Border Style="{StaticResource Row}">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Margin="0,0,12,0">
-                            <TextBlock Text="Clean Invalid Ground" Style="{StaticResource RowTitle}" />
-                            <TextBlock Text="Remove broken ground style IDs that cause blurry rendering in the build menu." Style="{StaticResource MutedText}" Margin="0,2,0,0" />
-                        </StackPanel>
-                        <ui:Button Grid.Column="1" VerticalAlignment="Center" Content="Clean" Appearance="Primary" Command="{Binding CleanGroundCommand}" />
-                    </Grid>
-                </Border>
-
-                <!-- KNOWLEDGE BY CATEGORY -->
-                <TextBlock Text="KNOWLEDGE BY CATEGORY" Style="{StaticResource SectionLabel}" Margin="0,26,0,8" />
-                <Border Style="{StaticResource Row}">
-                    <StackPanel>
-                        <TextBlock Text="Set knowledge points" Style="{StaticResource RowTitle}" />
-                        <TextBlock Text="Leave a box blank to keep that category unchanged." Style="{StaticResource MutedText}" Margin="0,2,0,0" />
-                        <UniformGrid Columns="4" Margin="0,10,0,0">
-                            <StackPanel Margin="0,0,8,0">
-                                <TextBlock Text="Arts" Style="{StaticResource MutedText}" Margin="0,0,0,4" />
-                                <ui:TextBox FontFamily="{StaticResource MonoFont}" FontSize="12" Text="{Binding ArtsText, UpdateSourceTrigger=PropertyChanged}" />
-                            </StackPanel>
-                            <StackPanel Margin="0,0,8,0">
-                                <TextBlock Text="Science" Style="{StaticResource MutedText}" Margin="0,0,0,4" />
-                                <ui:TextBox FontFamily="{StaticResource MonoFont}" FontSize="12" Text="{Binding ScienceText, UpdateSourceTrigger=PropertyChanged}" />
-                            </StackPanel>
-                            <StackPanel Margin="0,0,8,0">
-                                <TextBlock Text="Culture" Style="{StaticResource MutedText}" Margin="0,0,0,4" />
-                                <ui:TextBox FontFamily="{StaticResource MonoFont}" FontSize="12" Text="{Binding CultureText, UpdateSourceTrigger=PropertyChanged}" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="Sports" Style="{StaticResource MutedText}" Margin="0,0,0,4" />
-                                <ui:TextBox FontFamily="{StaticResource MonoFont}" FontSize="12" Text="{Binding SportsText, UpdateSourceTrigger=PropertyChanged}" />
-                            </StackPanel>
-                        </UniformGrid>
-                        <ui:Button Margin="0,12,0,0" Content="Apply" Appearance="Primary" Command="{Binding ApplyKnowledgeCommand}" />
-                    </StackPanel>
-                </Border>
-
-                <!-- TEACHER -->
-                <TextBlock Text="TEACHER" Style="{StaticResource SectionLabel}" Margin="0,26,0,8" />
-                <Border Style="{StaticResource Row}">
-                    <StackPanel>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <StackPanel Margin="0,0,12,0">
-                                <TextBlock Text="Single teacher" Style="{StaticResource RowTitle}" />
-                                <TextBlock Text="Load the list from the game, pick a teacher, then set abilities. Leave a box blank to keep it unchanged." Style="{StaticResource MutedText}" Margin="0,2,0,0" />
-                            </StackPanel>
-                            <ui:Button Grid.Column="1" VerticalAlignment="Top" Content="Load list" Command="{Binding LoadTeachersCommand}" />
-                        </Grid>
-                        <ComboBox Margin="0,10,0,0" HorizontalAlignment="Stretch"
-                                  ItemsSource="{Binding Teachers}" SelectedItem="{Binding SelectedTeacher}" DisplayMemberPath="Label" />
-                        <UniformGrid Columns="4" Margin="0,10,0,0">
-                            <StackPanel Margin="0,0,8,0">
-                                <TextBlock Text="Teaching" Style="{StaticResource MutedText}" Margin="0,0,0,4" />
-                                <ui:TextBox FontFamily="{StaticResource MonoFont}" FontSize="12" Text="{Binding TeachingText, UpdateSourceTrigger=PropertyChanged}" />
-                            </StackPanel>
-                            <StackPanel Margin="0,0,8,0">
-                                <TextBlock Text="Research" Style="{StaticResource MutedText}" Margin="0,0,0,4" />
-                                <ui:TextBox FontFamily="{StaticResource MonoFont}" FontSize="12" Text="{Binding ResearchText, UpdateSourceTrigger=PropertyChanged}" />
-                            </StackPanel>
-                            <StackPanel Margin="0,0,8,0">
-                                <TextBlock Text="Managing" Style="{StaticResource MutedText}" Margin="0,0,0,4" />
-                                <ui:TextBox FontFamily="{StaticResource MonoFont}" FontSize="12" Text="{Binding ManagingText, UpdateSourceTrigger=PropertyChanged}" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="Cultivating" Style="{StaticResource MutedText}" Margin="0,0,0,4" />
-                                <ui:TextBox FontFamily="{StaticResource MonoFont}" FontSize="12" Text="{Binding CultivatingText, UpdateSourceTrigger=PropertyChanged}" />
-                            </StackPanel>
-                        </UniformGrid>
-                        <ui:Button Margin="0,12,0,0" Content="Apply" Appearance="Primary" Command="{Binding ApplyTeacherCommand}" />
-                    </StackPanel>
-                </Border>
-
-                <!-- STAFF -->
-                <TextBlock Text="STAFF" Style="{StaticResource SectionLabel}" Margin="0,26,0,8" />
-                <Border Style="{StaticResource Row}">
-                    <StackPanel>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <StackPanel Margin="0,0,12,0">
-                                <TextBlock Text="Single staff member" Style="{StaticResource RowTitle}" />
-                                <TextBlock Text="Load the list, pick a person, then set their role skill. The matching certificate is granted too." Style="{StaticResource MutedText}" Margin="0,2,0,0" />
-                            </StackPanel>
-                            <ui:Button Grid.Column="1" VerticalAlignment="Top" Content="Load list" Command="{Binding LoadStaffCommand}" />
-                        </Grid>
-                        <ComboBox Margin="0,10,0,0" HorizontalAlignment="Stretch"
-                                  ItemsSource="{Binding Staff}" SelectedItem="{Binding SelectedStaff}" DisplayMemberPath="Label" />
-                        <Grid Margin="0,10,0,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="120" />
-                            </Grid.ColumnDefinitions>
-                            <StackPanel Margin="0,0,8,0">
-                                <TextBlock Text="Role" Style="{StaticResource MutedText}" Margin="0,0,0,4" />
-                                <ComboBox HorizontalAlignment="Stretch"
-                                          ItemsSource="{Binding StaffRoles}" SelectedItem="{Binding SelectedRole}" DisplayMemberPath="Label" />
-                            </StackPanel>
-                            <StackPanel Grid.Column="1">
-                                <TextBlock Text="Skill value" Style="{StaticResource MutedText}" Margin="0,0,0,4" />
-                                <ui:TextBox FontFamily="{StaticResource MonoFont}" FontSize="12" Text="{Binding StaffSkillText, UpdateSourceTrigger=PropertyChanged}" />
-                            </StackPanel>
-                        </Grid>
-                        <ui:Button Margin="0,12,0,0" Content="Apply" Appearance="Primary" Command="{Binding ApplyStaffCommand}" />
-                    </StackPanel>
-                </Border>
+        <Grid>
+            <Image Source="Assets/header.jpg" Stretch="Fill" />
+            <Border Background="#50000000" />
+            <StackPanel Orientation="Horizontal" Margin="16,10" HorizontalAlignment="Left" VerticalAlignment="Top" WindowChrome.IsHitTestVisibleInChrome="True">
+                <Button x:Name="IdButton" Content="ID" Height="24" MinWidth="32" Padding="0" Click="OnIndonesian" />
+                <Button x:Name="EnButton" Content="EN" Height="24" MinWidth="32" Padding="0" Click="OnEnglish" />
             </StackPanel>
-        </ScrollViewer>
-
-        <Border Grid.Row="3"
-                Padding="28,9"
-                BorderBrush="{StaticResource LineBrush}"
-                BorderThickness="0,1,0,0">
-            <StackPanel Orientation="Horizontal">
-                <Ellipse Width="8" Height="8" Margin="0,0,10,0" VerticalAlignment="Center">
-                    <Ellipse.Style>
-                        <Style TargetType="Ellipse">
-                            <Setter Property="Fill" Value="{StaticResource MutedBrush}" />
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding StatusKind}" Value="ok">
-                                    <Setter Property="Fill" Value="{StaticResource DotOnBrush}" />
-                                </DataTrigger>
-                                <DataTrigger Binding="{Binding StatusKind}" Value="warn">
-                                    <Setter Property="Fill" Value="{StaticResource AccentBrush}" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Ellipse.Style>
-                </Ellipse>
-                <TextBlock Text="{Binding StatusText}" Style="{StaticResource MutedText}" VerticalAlignment="Center" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" WindowChrome.IsHitTestVisibleInChrome="True">
+                <StackPanel.Resources>
+                    <Style x:Key="Caption" TargetType="Button">
+                        <Setter Property="Width" Value="46" />
+                        <Setter Property="Height" Value="44" />
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="Foreground" Value="White" />
+                        <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+                        <Setter Property="FontSize" Value="10" />
+                        <Setter Property="Focusable" Value="False" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#80000000" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                    <Style x:Key="CaptionClose" TargetType="Button" BasedOn="{StaticResource Caption}">
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#C42B1C" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Resources>
+                <Button Style="{StaticResource Caption}" Content="&#xE921;" Click="OnMinimize" />
+                <Button Style="{StaticResource CaptionClose}" Content="&#xE8BB;" Click="OnCloseClick" />
             </StackPanel>
-        </Border>
+            <TextBlock Text="Let's School" Margin="28,44,0,0" FontFamily="Georgia" FontSize="26" Foreground="White">
+                <TextBlock.Effect><DropShadowEffect ShadowDepth="1.5" BlurRadius="0" /></TextBlock.Effect>
+            </TextBlock>
+            <Border Margin="28,0,0,14" Padding="12,4" CornerRadius="8" HorizontalAlignment="Left" VerticalAlignment="Bottom" Background="{DynamicResource Surface}">
+                <TextBlock x:Name="GameState" FontSize="12" Foreground="{DynamicResource Muted}" />
+            </Border>
+            <Button Content="{DynamicResource Install}" Command="{Binding InstallPluginCommand}" Margin="0,0,20,12" MinWidth="100"
+                    HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+        </Grid>
 
+        <TabControl Grid.Row="1">
+            <TabItem Header="{DynamicResource School}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20,0">
+                        <ItemsControl ItemsSource="{Binding GlobalRows}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Height="44">
+                                        <Button DockPanel.Dock="Right" Content="Set" Command="{Binding ApplyCommand}" />
+                                        <TextBox DockPanel.Dock="Right" Width="96" Margin="0,0,8,0" Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged}">
+                                            <TextBox.InputBindings><KeyBinding Key="Enter" Command="{Binding ApplyCommand}" /></TextBox.InputBindings>
+                                        </TextBox>
+                                        <TextBlock Text="{Binding Label}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <DockPanel Height="44">
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource Run}" Command="{Binding UnlockFurnitureCommand}" />
+                            <TextBlock Text="{DynamicResource Furniture}" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <DockPanel Height="44">
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource Run}" Command="{Binding CleanGroundCommand}" />
+                            <TextBlock Text="{DynamicResource Ground}" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <DockPanel Margin="0,8,0,6">
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource Apply}" Command="{Binding ApplyKnowledgeCommand}" />
+                            <TextBlock Text="{DynamicResource Knowledge}" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <UniformGrid Columns="4">
+                            <StackPanel Margin="0,0,6,0"><TextBlock Text="{DynamicResource Arts}" FontSize="12" Margin="0,0,0,4" /><TextBox Text="{Binding ArtsText, UpdateSourceTrigger=PropertyChanged}" /></StackPanel>
+                            <StackPanel Margin="0,0,6,0"><TextBlock Text="{DynamicResource Science}" FontSize="12" Margin="0,0,0,4" /><TextBox Text="{Binding ScienceText, UpdateSourceTrigger=PropertyChanged}" /></StackPanel>
+                            <StackPanel Margin="0,0,6,0"><TextBlock Text="{DynamicResource Culture}" FontSize="12" Margin="0,0,0,4" /><TextBox Text="{Binding CultureText, UpdateSourceTrigger=PropertyChanged}" /></StackPanel>
+                            <StackPanel><TextBlock Text="{DynamicResource Sports}" FontSize="12" Margin="0,0,0,4" /><TextBox Text="{Binding SportsText, UpdateSourceTrigger=PropertyChanged}" /></StackPanel>
+                        </UniformGrid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{DynamicResource Teacher}">
+                <StackPanel Margin="20,0">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="↻" MinWidth="34" Margin="8,0,0,0" Command="{Binding LoadTeachersCommand}" />
+                        <ComboBox ItemsSource="{Binding Teachers}" SelectedItem="{Binding SelectedTeacher}" DisplayMemberPath="Label" DropDownOpened="OnTeachersOpened" />
+                    </DockPanel>
+                    <DockPanel Height="44" Margin="0,8,0,0"><TextBox DockPanel.Dock="Right" Width="96" Text="{Binding TeachingText, UpdateSourceTrigger=PropertyChanged}" /><TextBlock Text="{DynamicResource Teaching}" VerticalAlignment="Center" /></DockPanel>
+                    <DockPanel Height="44"><TextBox DockPanel.Dock="Right" Width="96" Text="{Binding ResearchText, UpdateSourceTrigger=PropertyChanged}" /><TextBlock Text="{DynamicResource Research}" VerticalAlignment="Center" /></DockPanel>
+                    <DockPanel Height="44"><TextBox DockPanel.Dock="Right" Width="96" Text="{Binding ManagingText, UpdateSourceTrigger=PropertyChanged}" /><TextBlock Text="{DynamicResource Managing}" VerticalAlignment="Center" /></DockPanel>
+                    <DockPanel Height="44"><TextBox DockPanel.Dock="Right" Width="96" Text="{Binding CultivatingText, UpdateSourceTrigger=PropertyChanged}" /><TextBlock Text="{DynamicResource Cultivating}" VerticalAlignment="Center" /></DockPanel>
+                    <TextBlock Text="{DynamicResource Blank}" FontSize="12" Foreground="{DynamicResource Muted}" Margin="0,4,0,10" />
+                    <Button Content="{DynamicResource Apply}" Command="{Binding ApplyTeacherCommand}" />
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="{DynamicResource Staff}">
+                <StackPanel Margin="20,0">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="↻" MinWidth="34" Margin="8,0,0,0" Command="{Binding LoadStaffCommand}" />
+                        <ComboBox ItemsSource="{Binding Staff}" SelectedItem="{Binding SelectedStaff}" DisplayMemberPath="Label" DropDownOpened="OnStaffOpened" />
+                    </DockPanel>
+                    <DockPanel Height="44" Margin="0,8,0,0"><ComboBox DockPanel.Dock="Right" Width="160" ItemsSource="{Binding StaffRoles}" SelectedItem="{Binding SelectedRole}" DisplayMemberPath="Label" /><TextBlock Text="{DynamicResource Role}" VerticalAlignment="Center" /></DockPanel>
+                    <DockPanel Height="44"><TextBox DockPanel.Dock="Right" Width="96" Text="{Binding StaffSkillText, UpdateSourceTrigger=PropertyChanged}" /><TextBlock Text="{DynamicResource Skill}" VerticalAlignment="Center" /></DockPanel>
+                    <Button Margin="0,12,0,0" Content="{DynamicResource Apply}" Command="{Binding ApplyStaffCommand}" />
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+
+        <Grid Grid.Row="2">
+            <Image Source="Assets/footer.jpg" Stretch="Fill" />
+            <Border Background="#90000000" />
+            <TextBlock Text="{Binding StatusText}" Margin="12,0" FontSize="12" Foreground="White" TextWrapping="Wrap"
+                       TextAlignment="Center" VerticalAlignment="Center" />
+        </Grid>
     </Grid>
-</ui:FluentWindow>
+</Window>

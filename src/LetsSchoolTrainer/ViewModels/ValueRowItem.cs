@@ -25,6 +25,9 @@ public sealed partial class ValueRowItem : ObservableObject
     }
 
     public string Title { get; }
+
+    [ObservableProperty]
+    private string _label = "";
     public string Description { get; }
 
     [ObservableProperty]

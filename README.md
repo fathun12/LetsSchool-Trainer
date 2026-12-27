@@ -4,7 +4,7 @@
 
 **A small trainer for Let's School: set money, knowledge points, teacher and staff stats, unlock furniture, and more.**
 
-One `.exe` for the trainer and one small plugin file for the game. The only other thing you need is BepInEx.
+One .exe. It installs BepInEx and the plugin into the game for you.
 
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
@@ -53,23 +53,20 @@ The status line at the bottom shows what happened. "Sent to the game" means the 
 
 - Windows 10 or 11 (64-bit)
 - Let's School (Steam)
-- [BepInEx](https://github.com/BepInEx/BepInEx/releases) (the Mono build) installed in the game folder
-- The plugin file `ModGuruJenius.dll` from the Releases page
-
-Nothing else to install. The .NET runtime is included in the exe.
+Nothing else to install. BepInEx, the plugin and the .NET runtime are all included in the exe.
 
 ## Installation
 
-1. Download `LetsSchool Trainer.exe` and `ModGuruJenius.dll` from the [Releases](../../releases) page.
-2. Extract BepInEx into the game folder, next to `LetsSchool.exe`, then start the game once so BepInEx creates its folders.
-3. Close the game and copy `ModGuruJenius.dll` into `BepInEx\plugins`.
+1. Download `LetsSchool Trainer.exe` from the [Releases](../../releases) page.
+2. Close the game, run the exe, and press **Install** in the header. It finds the game folder by itself, or asks you to pick the folder that contains `LetsSchool.exe`.
+3. If BepInEx is already in the game folder, only the plugin is updated. Nothing of yours is overwritten.
 
 ## Usage
 
 1. Start the game and open a save.
 2. Run `LetsSchool Trainer.exe`.
 3. Type a value in a row and press **Set**, or press the button on an action row.
-4. For one teacher or one staff member, press **Load list**, pick a person from the dropdown, then press **Apply**.
+4. For one teacher or one staff member, open the **Teacher** or **Staff** tab, pick a person from the dropdown, then press **Apply**. Press ↻ to reload the list.
 
 Back up your save files before using the trainer.
 
@@ -77,11 +74,15 @@ Back up your save files before using the trainer.
 
 | Problem | Fix |
 |---|---|
-| "The game did not pick it up" | Start the game and check that `ModGuruJenius.dll` is in `BepInEx\plugins`. |
+| "The game did not pick it up" | Close the game, press **Install** in the trainer, then start the game again. |
 | "No answer from the game" when loading a list | Same as above. Also open a save first, so there are teachers and staff to list. |
-| A list loads but is empty | Open a save first, then press **Load list** again. |
+| A list loads but is empty | Open a save first, then press ↻ again. |
 | A value did not change in the game | Check the BepInEx log in the game folder for an error from the plugin. |
 | Windows SmartScreen warning | The exe is not code-signed, so Windows may warn about it. Only download it from this repository's Releases page. |
+
+## Credits
+
+Includes [BepInEx](https://github.com/BepInEx/BepInEx), copied unchanged from its official release, together with the libraries it ships with. They belong to their authors and keep their own licenses; see their projects for the license text.
 
 ## Disclaimer
 

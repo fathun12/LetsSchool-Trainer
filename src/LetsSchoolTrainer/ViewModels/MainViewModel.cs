@@ -105,6 +105,45 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private void InstallPlugin()
+    {
+        string? dir = Installer.FindGameFolder();
+        if (dir is null)
+        {
+            var dialog = new Microsoft.Win32.OpenFolderDialog
+            {
+                Title = "Select the Let's School game folder (the one with LetsSchool.exe)",
+            };
+            if (dialog.ShowDialog() != true)
+            {
+                Report("idle", "Install: cancelled.");
+                return;
+            }
+            dir = dialog.FolderName;
+        }
+
+        InstallResult result = Installer.Install(dir, out string error);
+        switch (result)
+        {
+            case InstallResult.Installed:
+                Report("ok", "Install: BepInEx and the plugin are installed. Start the game now.");
+                break;
+            case InstallResult.PluginUpdated:
+                Report("ok", "Install: BepInEx was already there. The plugin is updated.");
+                break;
+            case InstallResult.GameRunning:
+                Report("warn", "Install: close Let's School first, then press Install again.");
+                break;
+            case InstallResult.NotAGameFolder:
+                Report("warn", "Install: that folder has no LetsSchool.exe.");
+                break;
+            default:
+                Report("warn", "Install: failed. " + error);
+                break;
+        }
+    }
+
+    [RelayCommand]
     private Task UnlockFurnitureAsync() => SendAsync("UNLOCK_ALL_FURNITURE", "Unlock All Furniture");
 
     [RelayCommand]
